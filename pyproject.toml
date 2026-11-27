@@ -1,0 +1,23 @@
+[project]
+name = "grounded-doc-etl"
+version = "1.0.0"
+description = "Schema-constrained structured extraction with exact character-offset provenance (source_text[start:end] == quote), semantic alert deduplication in SQLite, and an interactive FastAPI Ops Monitor dashboard."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.9.0",
+    "uvicorn>=0.32.0",
+    "anyio>=4.6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.7.0"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
