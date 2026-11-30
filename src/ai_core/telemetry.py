@@ -161,3 +161,6 @@ async def _call_asgi(
             }
         elif message["type"] == "http.response.body":
             chunks.append(message.get("body", b""))
+
+    await app(scope, receive, send)
+    return status_code, resp_headers, b"".join(chunks)
