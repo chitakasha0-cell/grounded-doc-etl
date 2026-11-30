@@ -150,3 +150,14 @@ async def _call_asgi(
             sent_body = True
             return {"type": "http.request", "body": body, "more_body": False}
         return {"type": "http.disconnect"}
+
+    async def send(message: dict[str, Any]) -> None:
+        nonlocal status_code, resp_headers
+        if message["type"] == "http.response.start":
+            status_code = int(message["status"])
+            resp_headers = {
+                k.decode("latin-1").lower(): v.decode("latin-1")
+                for k, v in message.get("headers", [])
+            }
+        elif message["type"] == "http.response.body":
+            chunks.append(message.get("body", b""))
