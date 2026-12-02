@@ -9,3 +9,4 @@ from pydantic import BaseModel, Field
 
 _SERVICE_RE = re.compile(r"\b(?:service|component|gateway|cluster)\s*[:=]?\s*([a-z0-9][a-z0-9_-]{2,})", re.IGNORECASE)
 _SEVERITY_RE = re.compile(r"\b(critical|high|medium|low)\b", re.IGNORECASE)
+_REGION_RE = re.compile(r"\b(us-east-1|us-west-2|eu-central-1|ap-south-1|global)\b", re.IGNORECASE)
