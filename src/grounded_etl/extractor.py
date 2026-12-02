@@ -11,3 +11,6 @@ _SERVICE_RE = re.compile(r"\b(?:service|component|gateway|cluster)\s*[:=]?\s*([a
 _SEVERITY_RE = re.compile(r"\b(critical|high|medium|low)\b", re.IGNORECASE)
 _REGION_RE = re.compile(r"\b(us-east-1|us-west-2|eu-central-1|ap-south-1|global)\b", re.IGNORECASE)
 _USD_RE = re.compile(r"(?:\$|USD\s*)(\d[\d,]*(?:\.\d{1,2})?)")
+
+
+class FieldGrounding(BaseModel):
