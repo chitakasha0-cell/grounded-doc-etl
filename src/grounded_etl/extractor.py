@@ -14,3 +14,4 @@ _USD_RE = re.compile(r"(?:\$|USD\s*)(\d[\d,]*(?:\.\d{1,2})?)")
 
 
 class FieldGrounding(BaseModel):
+    """Exact character-offset provenance pointer back into the raw document."""
