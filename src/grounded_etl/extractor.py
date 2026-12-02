@@ -6,3 +6,5 @@ import re
 import uuid
 
 from pydantic import BaseModel, Field
+
+_SERVICE_RE = re.compile(r"\b(?:service|component|gateway|cluster)\s*[:=]?\s*([a-z0-9][a-z0-9_-]{2,})", re.IGNORECASE)
