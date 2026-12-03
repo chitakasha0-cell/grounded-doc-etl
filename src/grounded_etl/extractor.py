@@ -21,3 +21,4 @@ class FieldGrounding(BaseModel):
     start_char: int
     end_char: int
     quote: str
+    verified: bool = False
