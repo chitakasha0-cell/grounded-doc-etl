@@ -18,3 +18,4 @@ class FieldGrounding(BaseModel):
 
     field_name: str
     value: str
+    start_char: int
