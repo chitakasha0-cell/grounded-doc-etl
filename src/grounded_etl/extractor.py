@@ -22,3 +22,6 @@ class FieldGrounding(BaseModel):
     end_char: int
     quote: str
     verified: bool = False
+
+
+class IncidentRecord(BaseModel):
