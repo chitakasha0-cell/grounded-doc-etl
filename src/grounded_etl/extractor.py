@@ -17,3 +17,4 @@ class FieldGrounding(BaseModel):
     """Exact character-offset provenance pointer back into the raw document."""
 
     field_name: str
+    value: str
