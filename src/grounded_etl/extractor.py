@@ -25,3 +25,4 @@ class FieldGrounding(BaseModel):
 
 
 class IncidentRecord(BaseModel):
+    """Strict structured incident schema extracted from unstructured alerts."""
