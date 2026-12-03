@@ -20,3 +20,4 @@ class FieldGrounding(BaseModel):
     value: str
     start_char: int
     end_char: int
+    quote: str
