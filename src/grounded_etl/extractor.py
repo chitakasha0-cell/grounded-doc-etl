@@ -32,3 +32,4 @@ class IncidentRecord(BaseModel):
     service: str
     severity: str
     region: str
+    impact_usd: float = 0.0
