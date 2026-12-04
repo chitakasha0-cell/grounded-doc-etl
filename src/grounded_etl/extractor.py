@@ -29,3 +29,4 @@ class IncidentRecord(BaseModel):
 
     incident_id: str = Field(default_factory=lambda: f"ext-{uuid.uuid4().hex[:8]}")
     title: str
+    service: str
