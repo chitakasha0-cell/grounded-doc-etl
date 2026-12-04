@@ -31,3 +31,4 @@ class IncidentRecord(BaseModel):
     title: str
     service: str
     severity: str
+    region: str
