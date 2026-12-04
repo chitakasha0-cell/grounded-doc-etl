@@ -26,3 +26,5 @@ class FieldGrounding(BaseModel):
 
 class IncidentRecord(BaseModel):
     """Strict structured incident schema extracted from unstructured alerts."""
+
+    incident_id: str = Field(default_factory=lambda: f"ext-{uuid.uuid4().hex[:8]}")
