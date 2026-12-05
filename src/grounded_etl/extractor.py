@@ -35,3 +35,4 @@ class IncidentRecord(BaseModel):
     impact_usd: float = 0.0
     summary: str
     source_text: str
+    groundings: list[FieldGrounding] = Field(default_factory=list)
