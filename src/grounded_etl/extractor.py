@@ -36,3 +36,12 @@ class IncidentRecord(BaseModel):
     summary: str
     source_text: str
     groundings: list[FieldGrounding] = Field(default_factory=list)
+
+
+def verify_grounding(source_text: str, grounding: FieldGrounding) -> bool:
+    """Verify exact substring match at `[start_char:end_char]`."""
+    if grounding.start_char < 0 or grounding.end_char > len(source_text):
+        return False
+    if grounding.start_char >= grounding.end_char:
+        return False
+    return source_text[grounding.start_char : grounding.end_char] == grounding.quote
