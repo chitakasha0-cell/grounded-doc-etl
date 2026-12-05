@@ -34,3 +34,4 @@ class IncidentRecord(BaseModel):
     region: str
     impact_usd: float = 0.0
     summary: str
+    source_text: str
