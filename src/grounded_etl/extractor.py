@@ -45,3 +45,8 @@ def verify_grounding(source_text: str, grounding: FieldGrounding) -> bool:
     if grounding.start_char >= grounding.end_char:
         return False
     return source_text[grounding.start_char : grounding.end_char] == grounding.quote
+
+
+def _span_from_match(source_text: str, field_name: str, match: re.Match[str], value_group: int = 1) -> FieldGrounding:
+    start, end = match.span(value_group)
+    quote = source_text[start:end]
