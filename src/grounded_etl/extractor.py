@@ -59,3 +59,6 @@ def _span_from_match(source_text: str, field_name: str, match: re.Match[str], va
     )
     g.verified = verify_grounding(source_text, g)
     return g
+
+
+class GroundedExtractor:
