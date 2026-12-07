@@ -10,3 +10,6 @@ from typing import Any
 
 from ai_core.embeddings import cosine_similarity, embed_text
 from grounded_etl.extractor import FieldGrounding, IncidentRecord, verify_grounding
+
+
+class IncidentStore:
