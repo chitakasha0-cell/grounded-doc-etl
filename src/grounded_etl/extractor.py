@@ -62,3 +62,4 @@ def _span_from_match(source_text: str, field_name: str, match: re.Match[str], va
 
 
 class GroundedExtractor:
+    """Extracts structured IncidentRecords with character-exact source spans."""
