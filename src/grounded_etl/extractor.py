@@ -80,3 +80,29 @@ class GroundedExtractor:
             groundings.append(_span_from_match(source_text, "severity", sev_m, 1))
         else:
             severity = "medium"
+
+        reg_m = _REGION_RE.search(source_text)
+        if reg_m:
+            region = reg_m.group(1).lower()
+            groundings.append(_span_from_match(source_text, "region", reg_m, 1))
+        else:
+            region = "global"
+
+        usd_m = _USD_RE.search(source_text)
+        if usd_m:
+            impact_usd = float(usd_m.group(1).replace(",", ""))
+            groundings.append(_span_from_match(source_text, "impact_usd", usd_m, 0))
+        else:
+            impact_usd = 0.0
+
+        first_line = source_text.strip().splitlines()[0][:180] if source_text.strip() else title
+        return IncidentRecord(
+            title=title,
+            service=service,
+            severity=severity,
+            region=region,
+            impact_usd=impact_usd,
+            summary=first_line,
+            source_text=source_text,
+            groundings=groundings,
+        )
