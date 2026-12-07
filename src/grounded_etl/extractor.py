@@ -63,3 +63,20 @@ def _span_from_match(source_text: str, field_name: str, match: re.Match[str], va
 
 class GroundedExtractor:
     """Extracts structured IncidentRecords with character-exact source spans."""
+
+    def extract(self, title: str, source_text: str) -> IncidentRecord:
+        groundings: list[FieldGrounding] = []
+
+        svc_m = _SERVICE_RE.search(source_text)
+        if svc_m:
+            service = svc_m.group(1)
+            groundings.append(_span_from_match(source_text, "service", svc_m, 1))
+        else:
+            service = "unknown-service"
+
+        sev_m = _SEVERITY_RE.search(source_text)
+        if sev_m:
+            severity = sev_m.group(1).lower()
+            groundings.append(_span_from_match(source_text, "severity", sev_m, 1))
+        else:
+            severity = "medium"
