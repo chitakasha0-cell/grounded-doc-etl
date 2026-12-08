@@ -99,3 +99,24 @@ class IncidentStore:
             "SELECT * FROM incidents ORDER BY updated_at DESC"
         ).fetchall()
         out: list[dict[str, Any]] = []
+        for r in rows:
+            groundings = [FieldGrounding.model_validate(g) for g in json.loads(r["groundings_json"])]
+            out.append(
+                {
+                    "incident_id": r["incident_id"],
+                    "title": r["title"],
+                    "service": r["service"],
+                    "severity": r["severity"],
+                    "region": r["region"],
+                    "impact_usd": r["impact_usd"],
+                    "summary": r["summary"],
+                    "source_text": r["source_text"],
+                    "groundings": [g.model_dump() for g in groundings],
+                    "all_spans_verified": all(
+                        verify_grounding(r["source_text"], g) for g in groundings
+                    ),
+                    "cluster_count": r["cluster_count"],
+                    "updated_at": r["updated_at"],
+                }
+            )
+        return out
