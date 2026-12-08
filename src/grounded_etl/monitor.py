@@ -20,3 +20,24 @@ class IncidentStore:
         self.dedup_threshold = dedup_threshold
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
+        self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
+        self._conn.row_factory = sqlite3.Row
+        self._conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS incidents (
+                incident_id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                service TEXT NOT NULL,
+                severity TEXT NOT NULL,
+                region TEXT NOT NULL,
+                impact_usd REAL NOT NULL,
+                summary TEXT NOT NULL,
+                source_text TEXT NOT NULL,
+                groundings_json TEXT NOT NULL,
+                embedding_json TEXT NOT NULL,
+                cluster_count INTEGER NOT NULL DEFAULT 1,
+                updated_at TEXT NOT NULL
+            )
+            """
+        )
+        self._conn.commit()
