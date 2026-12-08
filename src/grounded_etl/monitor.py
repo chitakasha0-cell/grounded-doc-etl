@@ -14,3 +14,9 @@ from grounded_etl.extractor import FieldGrounding, IncidentRecord, verify_ground
 
 class IncidentStore:
     """Persists grounded records and merges near-duplicate alerts into clusters."""
+
+    def __init__(self, db_path: str | Path = ":memory:", dedup_threshold: float = 0.80) -> None:
+        self.db_path = str(db_path)
+        self.dedup_threshold = dedup_threshold
+        if self.db_path != ":memory:":
+            Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
