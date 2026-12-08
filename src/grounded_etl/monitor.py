@@ -68,3 +68,28 @@ class IncidentStore:
                 )
                 self._conn.commit()
                 return str(row["incident_id"]), True
+
+        now = datetime.now(UTC).isoformat()
+        self._conn.execute(
+            """
+            INSERT INTO incidents (
+                incident_id, title, service, severity, region, impact_usd,
+                summary, source_text, groundings_json, embedding_json, cluster_count, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+            """,
+            (
+                record.incident_id,
+                record.title,
+                record.service,
+                record.severity,
+                record.region,
+                record.impact_usd,
+                record.summary,
+                record.source_text,
+                json.dumps([g.model_dump() for g in record.groundings]),
+                json.dumps(vec),
+                now,
+            ),
+        )
+        self._conn.commit()
+        return record.incident_id, False
