@@ -93,3 +93,9 @@ class IncidentStore:
         )
         self._conn.commit()
         return record.incident_id, False
+
+    def list_incidents(self) -> list[dict[str, Any]]:
+        rows = self._conn.execute(
+            "SELECT * FROM incidents ORDER BY updated_at DESC"
+        ).fetchall()
+        out: list[dict[str, Any]] = []
