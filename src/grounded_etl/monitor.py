@@ -13,3 +13,4 @@ from grounded_etl.extractor import FieldGrounding, IncidentRecord, verify_ground
 
 
 class IncidentStore:
+    """Persists grounded records and merges near-duplicate alerts into clusters."""
