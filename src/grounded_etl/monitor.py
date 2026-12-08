@@ -41,3 +41,30 @@ class IncidentStore:
             """
         )
         self._conn.commit()
+
+    def upsert_with_dedup(self, record: IncidentRecord) -> tuple[str, bool]:
+        """Insert record or merge into an existing semantically similar cluster.
+
+        Returns `(incident_id, deduplicated)`.
+        """
+        vec = embed_text(f"{record.service} {record.region} {record.source_text}")
+        rows = self._conn.execute(
+            "SELECT incident_id, service, embedding_json FROM incidents"
+        ).fetchall()
+
+        for row in rows:
+            if row["service"] != record.service:
+                continue
+            existing_vec = json.loads(row["embedding_json"])
+            if cosine_similarity(vec, existing_vec) >= self.dedup_threshold:
+                now = datetime.now(UTC).isoformat()
+                self._conn.execute(
+                    """
+                    UPDATE incidents
+                    SET cluster_count = cluster_count + 1, updated_at = ?
+                    WHERE incident_id = ?
+                    """,
+                    (now, row["incident_id"]),
+                )
+                self._conn.commit()
+                return str(row["incident_id"]), True
