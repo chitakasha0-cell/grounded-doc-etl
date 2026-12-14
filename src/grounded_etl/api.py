@@ -70,3 +70,6 @@ _DASHBOARD_HTML = """<!doctype html>
   </script>
 </body>
 </html>"""
+
+
+class IngestDocumentRequest(BaseModel):
