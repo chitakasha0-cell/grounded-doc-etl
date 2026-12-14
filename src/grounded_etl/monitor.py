@@ -120,3 +120,6 @@ class IncidentStore:
                 }
             )
         return out
+
+    def get_incident(self, incident_id: str) -> dict[str, Any] | None:
+        return next((i for i in self.list_incidents() if i["incident_id"] == incident_id), None)
