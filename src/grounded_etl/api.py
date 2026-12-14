@@ -74,3 +74,4 @@ _DASHBOARD_HTML = """<!doctype html>
 
 class IngestDocumentRequest(BaseModel):
     title: str
+    source_text: str
