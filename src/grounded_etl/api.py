@@ -34,3 +34,39 @@ SAMPLE_ADVISORIES = [
         ),
     ),
 ]
+
+_DASHBOARD_HTML = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grounded AI Ops Monitor</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 920px; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #38bdf8; margin-bottom: 0.25rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #0ea5e9; color: #082f49; }
+    mark { background: #fde047; color: #0f172a; padding: 1px 3px; border-radius: 3px; }
+    pre { white-space: pre-wrap; background: #0b1120; padding: 0.75rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Source-Grounded AI Ops Monitor</h1>
+  <p>Extracted operational records with character-offset source provenance and feed deduplication.</p>
+  <div id="feed">Loading incidents...</div>
+  <script>
+    async function load() {
+      const res = await fetch('/incidents');
+      const data = await res.json();
+      const root = document.getElementById('feed');
+      root.innerHTML = data.incidents.map(inc => `
+        <div class="card">
+          <div><span class="badge">${inc.severity.toUpperCase()}</span> <strong>${inc.title}</strong> (clusters: ${inc.cluster_count})</div>
+          <p>Service: <code>${inc.service}</code> | Region: <code>${inc.region}</code> | Impact: $${inc.impact_usd.toFixed(2)} | Grounded: ${inc.all_spans_verified}</p>
+          <pre>${inc.source_text}</pre>
+        </div>
+      `).join('');
+    }
+    load();
+  </script>
+</body>
+</html>"""
