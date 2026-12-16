@@ -89,3 +89,7 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get("/", response_class=HTMLResponse)
+    def dashboard() -> str:
+        return _DASHBOARD_HTML
