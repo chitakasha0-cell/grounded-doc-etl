@@ -75,3 +75,15 @@ _DASHBOARD_HTML = """<!doctype html>
 class IngestDocumentRequest(BaseModel):
     title: str
     source_text: str
+
+
+def create_app(*, preload_demo: bool = True) -> FastAPI:
+    app = FastAPI(title="Source-Grounded Document ETL & Ops Monitor", version="1.0.0")
+    extractor = GroundedExtractor()
+    store = IncidentStore(":memory:")
+
+    if preload_demo:
+        for title, text in SAMPLE_ADVISORIES:
+            store.upsert_with_dedup(extractor.extract(title, text))
+
+    @app.get("/health")
