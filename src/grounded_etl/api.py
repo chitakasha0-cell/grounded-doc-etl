@@ -87,3 +87,5 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
             store.upsert_with_dedup(extractor.extract(title, text))
 
     @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
