@@ -123,3 +123,6 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
         return {"incident_id": incident_id, "checks": checks}
 
     return app
+
+
+app = create_app(preload_demo=True)
