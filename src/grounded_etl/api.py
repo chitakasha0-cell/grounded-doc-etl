@@ -121,3 +121,5 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
             for g in inc["groundings"]
         ]
         return {"incident_id": incident_id, "checks": checks}
+
+    return app
