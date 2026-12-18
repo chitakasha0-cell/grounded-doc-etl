@@ -103,3 +103,7 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
             "deduplicated": deduplicated,
             "record": record.model_dump(),
         }
+
+    @app.get("/incidents")
+    def list_incidents() -> dict[str, Any]:
+        return {"incidents": store.list_incidents()}
