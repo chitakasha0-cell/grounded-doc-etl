@@ -93,3 +93,13 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
     @app.get("/", response_class=HTMLResponse)
     def dashboard() -> str:
         return _DASHBOARD_HTML
+
+    @app.post("/ingest")
+    def ingest(req: IngestDocumentRequest) -> dict[str, Any]:
+        record = extractor.extract(req.title, req.source_text)
+        inc_id, deduplicated = store.upsert_with_dedup(record)
+        return {
+            "incident_id": inc_id,
+            "deduplicated": deduplicated,
+            "record": record.model_dump(),
+        }
