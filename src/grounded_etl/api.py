@@ -107,3 +107,17 @@ def create_app(*, preload_demo: bool = True) -> FastAPI:
     @app.get("/incidents")
     def list_incidents() -> dict[str, Any]:
         return {"incidents": store.list_incidents()}
+
+    @app.get("/incidents/{incident_id}/verify")
+    def verify_incident(incident_id: str) -> dict[str, Any]:
+        inc = store.get_incident(incident_id)
+        if inc is None:
+            raise HTTPException(status_code=404, detail="Incident not found")
+        checks = [
+            {
+                "field_name": g["field_name"],
+                "verified": verify_grounding(inc["source_text"], FieldGrounding.model_validate(g)),
+            }
+            for g in inc["groundings"]
+        ]
+        return {"incident_id": incident_id, "checks": checks}
