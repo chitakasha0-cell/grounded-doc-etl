@@ -34,3 +34,11 @@ def run_demo() -> dict[str, object]:
             for i in store.list_incidents()
         ],
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Source-Grounded ETL & Ops Monitor CLI")
+    parser.add_argument("--demo", action="store_true", help="Run grounded extraction + dedup demo")
+    args = parser.parse_args()
+    if args.demo:
+        print(json.dumps(run_demo(), indent=2))
