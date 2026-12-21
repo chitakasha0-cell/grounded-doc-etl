@@ -42,3 +42,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.demo:
         print(json.dumps(run_demo(), indent=2))
+
+
+if __name__ == "__main__":
+    main()
