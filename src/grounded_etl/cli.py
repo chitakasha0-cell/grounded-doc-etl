@@ -13,3 +13,24 @@ from grounded_etl.monitor import IncidentStore
 def run_demo() -> dict[str, object]:
     extractor = GroundedExtractor()
     store = IncidentStore(":memory:")
+    ingested = []
+    for title, text in SAMPLE_ADVISORIES:
+        rec = extractor.extract(title, text)
+        inc_id, dedup = store.upsert_with_dedup(rec)
+        ingested.append({"title": title, "incident_id": inc_id, "deduplicated": dedup})
+    return {
+        "project": "07-grounded-doc-etl",
+        "ingestion_events": ingested,
+        "clustered_incidents": [
+            {
+                "incident_id": i["incident_id"],
+                "service": i["service"],
+                "severity": i["severity"],
+                "impact_usd": i["impact_usd"],
+                "cluster_count": i["cluster_count"],
+                "all_spans_verified": i["all_spans_verified"],
+                "groundings": i["groundings"],
+            }
+            for i in store.list_incidents()
+        ],
+    }
