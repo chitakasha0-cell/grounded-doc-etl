@@ -16,3 +16,15 @@ class GroundedEtlTests(unittest.TestCase):
         rec = GroundedExtractor().extract("Gateway Alert", text)
         self.assertEqual(rec.service, "smart-gateway")
         self.assertEqual(rec.severity, "high")
+        self.assertEqual(rec.region, "us-west-2")
+        self.assertAlmostEqual(rec.impact_usd, 185.5)
+        self.assertTrue(all(verify_grounding(text, g) for g in rec.groundings))
+
+        forged = FieldGrounding(
+            field_name="service",
+            value="fake-svc",
+            start_char=0,
+            end_char=8,
+            quote="fake-svc",
+        )
+        self.assertFalse(verify_grounding(text, forged))
