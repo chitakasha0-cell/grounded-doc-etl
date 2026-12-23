@@ -47,3 +47,11 @@ class GroundedEtlTests(unittest.TestCase):
         incidents = store.list_incidents()
         self.assertEqual(len(incidents), 1)
         self.assertEqual(incidents[0]["cluster_count"], 2)
+
+    def test_fastapi_dashboard_and_ingest_endpoints(self) -> None:
+        app = create_app(preload_demo=True)
+        s_html, _, html = invoke_asgi(app, "GET", "/")
+        self.assertEqual(s_html, 200)
+        self.assertIn("Source-Grounded AI Ops Monitor", html)
+
+        s_inc, _, payload = invoke_asgi(app, "GET", "/incidents")
