@@ -41,3 +41,9 @@ class GroundedEtlTests(unittest.TestCase):
             "Critical alert on service smart-gateway in us-east-1 with $420.50 usage spike.",
         )
         _, d1 = store.upsert_with_dedup(r1)
+        _, d2 = store.upsert_with_dedup(r2)
+        self.assertFalse(d1)
+        self.assertTrue(d2)
+        incidents = store.list_incidents()
+        self.assertEqual(len(incidents), 1)
+        self.assertEqual(incidents[0]["cluster_count"], 2)
