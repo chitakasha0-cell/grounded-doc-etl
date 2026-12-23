@@ -28,3 +28,16 @@ class GroundedEtlTests(unittest.TestCase):
             quote="fake-svc",
         )
         self.assertFalse(verify_grounding(text, forged))
+
+    def test_semantic_dedup_clusters_mirror_alerts(self) -> None:
+        extractor = GroundedExtractor()
+        store = IncidentStore(":memory:")
+        r1 = extractor.extract(
+            "Feed A",
+            "Critical alert on service smart-gateway in us-east-1 with $420.50 spike.",
+        )
+        r2 = extractor.extract(
+            "Feed B",
+            "Critical alert on service smart-gateway in us-east-1 with $420.50 usage spike.",
+        )
+        _, d1 = store.upsert_with_dedup(r1)
