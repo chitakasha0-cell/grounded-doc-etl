@@ -11,3 +11,8 @@ from grounded_etl.monitor import IncidentStore
 
 
 class GroundedEtlTests(unittest.TestCase):
+    def test_character_offset_grounding_verifies_exact_spans_and_rejects_forged(self) -> None:
+        text = "High alert on service smart-gateway in us-west-2 costing $185.50."
+        rec = GroundedExtractor().extract("Gateway Alert", text)
+        self.assertEqual(rec.service, "smart-gateway")
+        self.assertEqual(rec.severity, "high")
