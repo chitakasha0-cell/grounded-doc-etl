@@ -55,3 +55,10 @@ class GroundedEtlTests(unittest.TestCase):
         self.assertIn("Source-Grounded AI Ops Monitor", html)
 
         s_inc, _, payload = invoke_asgi(app, "GET", "/incidents")
+        self.assertEqual(s_inc, 200)
+        self.assertEqual(len(payload["incidents"]), 2)
+        inc_id = payload["incidents"][0]["incident_id"]
+
+        s_ver, _, ver = invoke_asgi(app, "GET", f"/incidents/{inc_id}/verify")
+        self.assertEqual(s_ver, 200)
+        self.assertTrue(all(c["verified"] for c in ver["checks"]))
