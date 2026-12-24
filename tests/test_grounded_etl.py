@@ -83,3 +83,7 @@ class GroundedEtlTests(unittest.TestCase):
         self.assertEqual(s_missing, 404)
         demo = run_demo()
         self.assertEqual(demo["project"], "07-grounded-doc-etl")
+
+
+if __name__ == "__main__":
+    unittest.main()
