@@ -77,3 +77,9 @@ class GroundedEtlTests(unittest.TestCase):
             },
         )
         self.assertEqual(s_ing, 200)
+        self.assertEqual(res["record"]["service"], "eval-runner")
+
+        s_missing, _, _ = invoke_asgi(app, "GET", "/incidents/missing-id/verify")
+        self.assertEqual(s_missing, 404)
+        demo = run_demo()
+        self.assertEqual(demo["project"], "07-grounded-doc-etl")
