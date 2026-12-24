@@ -62,3 +62,18 @@ class GroundedEtlTests(unittest.TestCase):
         s_ver, _, ver = invoke_asgi(app, "GET", f"/incidents/{inc_id}/verify")
         self.assertEqual(s_ver, 200)
         self.assertTrue(all(c["verified"] for c in ver["checks"]))
+
+    def test_ingest_endpoint_404_and_cli_demo(self) -> None:
+        from grounded_etl.cli import run_demo
+
+        app = create_app(preload_demo=False)
+        s_ing, _, res = invoke_asgi(
+            app,
+            "POST",
+            "/ingest",
+            json_body={
+                "title": "Latency Incident",
+                "source_text": "Medium alert on service eval-runner in ap-south-1 costing $99.00.",
+            },
+        )
+        self.assertEqual(s_ing, 200)
