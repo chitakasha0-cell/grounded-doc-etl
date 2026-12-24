@@ -1,0 +1,6 @@
+# Source-Grounded Document ETL & Intelligence Monitor
+
+Combines 2026 **source-grounded structured extraction** (inspired by `LangExtract`) with **"Build-over-Buy" internal operational monitoring** (inspired by `WorldMonitor`). Every extracted Pydantic field is anchored to an exact verified character-offset span in the raw text, deduplicated via embedding similarity, stored in SQLite, and rendered on an interactive HTML monitor dashboard.
+
+## Features
+- **Exact Character-Offset Grounding:** Every extracted `service`, `severity`, `impact_usd`, and `region` field stores `(start_char, end_char, quote)` verified directly against `source_text[start:end]`.
