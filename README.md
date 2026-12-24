@@ -4,3 +4,9 @@ Combines 2026 **source-grounded structured extraction** (inspired by `LangExtrac
 
 ## Features
 - **Exact Character-Offset Grounding:** Every extracted `service`, `severity`, `impact_usd`, and `region` field stores `(start_char, end_char, quote)` verified directly against `source_text[start:end]`.
+- **Semantic Feed Deduplication:** Clusters near-duplicate incident advisories (`cosine_similarity >= 0.80`) so ops dashboards track occurrence counts without alert fatigue.
+- **Interactive Ops Monitor Dashboard (`/`):** FastAPI + clean HTML/JS UI displaying severity metrics, clustered incidents, and highlighted source spans.
+
+## Quickstart
+```bash
+PYTHONPATH=src python3 -m grounded_etl.cli --demo
