@@ -10,3 +10,9 @@ Combines 2026 **source-grounded structured extraction** (inspired by `LangExtrac
 ## Quickstart
 ```bash
 PYTHONPATH=src python3 -m grounded_etl.cli --demo
+```
+
+## Standalone Setup & Verification
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
