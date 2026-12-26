@@ -16,3 +16,9 @@ PYTHONPATH=src python3 -m grounded_etl.cli --demo
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+
+# Run unit and integration tests
+make test
+
+# Run lint checks
